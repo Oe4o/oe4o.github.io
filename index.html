@@ -35,7 +35,7 @@
     .feat-item { background: var(--card); padding: 8px 15px; border-radius: 8px; font-size: 0.88rem; border: 1px solid var(--border); }
     .container { max-width: 1120px; margin: auto; padding: 20px 5% 60px; }
     .section-title { font-size: 1.45rem; margin-bottom: 25px; border-right: 4px solid var(--primary); padding-right: 12px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 20px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
     .card {
       background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px;
       display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.2s, border-color 0.2s;
@@ -77,7 +77,11 @@
     }
     .input-group { margin-bottom: 12px; }
     .input-group label { display: block; font-size: 0.86rem; margin-bottom: 5px; color: var(--muted); }
-    .input-group input { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid var(--border); background: #0b0f19; color: #fff; }
+    .input-group input, .input-group select {
+      width: 100%; padding: 10px; border-radius: 8px; border: 1px solid var(--border);
+      background: #0b0f19; color: #fff; font-size: 0.92rem;
+    }
+    .input-group select:focus, .input-group input:focus { outline: none; border-color: var(--primary); }
     .whatsapp-btn { width: 100%; background: var(--success); color: #fff; padding: 12px; border: none; border-radius: 8px; font-weight: 700; font-size: 0.98rem; cursor: pointer; margin-top: 8px; }
     .note { font-size: 0.8rem; color: #fbbf24; margin-top: 10px; text-align: center; }
     /* Unlocked Guide Section */
@@ -100,7 +104,9 @@
 <body>
 
 <header>
-  <div class="logo">Oe4o<span>Tech</span></div>
+  <div>
+    <div class="logo">Oe4o<span>Tech</span></div>
+  </div>
   <div class="badge">⚡ خدمات تقنية عن بُعد وحضوري • دفع مباشر بدون تقسيط</div>
 </header>
 
@@ -120,8 +126,8 @@
 
     <div class="card">
       <div>
-        <h3>مفتاح ويندوز 11 أصلي (جميع النسخ)</h3>
-        <p>مفتاح رقمي أصلي لنسخ Windows 11 Pro / Home يربط باللوحة الأم ويقبل التحديثات الرسمية مدى الحياة.</p>
+        <h3>مفتاح ويندوز 11 أصلي (Pro / Home)</h3>
+        <p>مفتاح رقمي أصلي لنسخ Windows 11 Pro أو Home يربط باللوحة الأم ويقبل التحديثات الرسمية مدى الحياة.</p>
         <div class="locked-guide">🔒 يتضمن ملف دليل تفعيل المفتاح خطوة بخطوة (يُفتح بعد الدفع)</div>
       </div>
       <div class="price-row">
@@ -201,6 +207,15 @@
       • لا يتوفر ملف دليل لهذه الخدمة حفاظًا على سرية آلية العمل.
     </div>
 
+    <div class="input-group" id="editionGroup" style="display:none;">
+      <label for="winEdition">حدد نسخة الويندوز المثبتة على جهازك *</label>
+      <select id="winEdition">
+        <option value="">-- اختر النسخة (Pro أو Home) --</option>
+        <option value="Windows 11 Pro">Windows 11 Pro (برو)</option>
+        <option value="Windows 11 Home">Windows 11 Home (هوم)</option>
+      </select>
+    </div>
+
     <div class="input-group">
       <label>اسمك الكريم *</label>
       <input type="text" id="clientName" placeholder="أدخل اسمك الكامل" required />
@@ -216,7 +231,7 @@
     <div class="guide-box" id="guideBox">
       <h4 id="guideTitle">🔓 دليل تفعيل الخدمة</h4>
       <ol id="guideSteps"></ol>
-      <button class="download-btn" onclick="downloadGuideFile()">📥 تحميل ملف الدليل النصي بحقوق الموقع (Oe4o Tech)</button>
+      <button class="download-btn" onclick="downloadGuideFile()">📥 تحميل ملف الدليل النصي بحقوق Oe4o Tech</button>
     </div>
   </div>
 </div>
@@ -232,10 +247,11 @@
 
   var servicesData = {
     win11: {
-      title: 'مفتاح ويندوز 11 أصلي (جميع النسخ)',
+      title: 'مفتاح ويندوز 11 أصلي (Pro / Home)',
       price: 30,
       hasGuide: true,
       isShipping: false,
+      hasEdition: true,
       guideTitle: 'دليل تفعيل مفتاح ويندوز 11 الأصلي',
       steps: [
         'افتح قائمة ابدأ (Start) ثم ادخل إلى الإعدادات (Settings).',
@@ -250,6 +266,7 @@
       price: 40,
       hasGuide: true,
       isShipping: false,
+      hasEdition: false,
       guideTitle: 'دليل تجهيز الجهاز قبل بدء الفورمات عن بُعد',
       steps: [
         'انقل جميع ملفاتك وصورك المهمة من قرص (C) إلى قرص آخر (D) أو فلاش خارجي.',
@@ -262,13 +279,15 @@
       title: 'فحص شامل وتنظيف الفيروسات (حضوري عبر سمسا)',
       price: 50,
       hasGuide: false,
-      isShipping: true
+      isShipping: true,
+      hasEdition: false
     },
     bios: {
       title: 'تحديث البايوس (BIOS Update) — حضوري عبر سمسا',
       price: 50,
       hasGuide: false,
-      isShipping: true
+      isShipping: true,
+      hasEdition: false
     }
   };
 
@@ -278,6 +297,15 @@
     document.getElementById('modalServiceTitle').innerText = item.title;
     document.getElementById('modalPrice').innerText = item.price;
     document.getElementById('guideBox').style.display = 'none';
+
+    var editionGroup = document.getElementById('editionGroup');
+    var editionSelect = document.getElementById('winEdition');
+    if (item.hasEdition) {
+      editionGroup.style.display = 'block';
+      editionSelect.value = '';
+    } else {
+      editionGroup.style.display = 'none';
+    }
 
     var shippingNotice = document.getElementById('shippingNotice');
     var dynamicLabel = document.getElementById('dynamicInputLabel');
@@ -312,7 +340,13 @@
   function confirmPayment() {
     var name = document.getElementById('clientName').value.trim();
     var extraInfo = document.getElementById('dynamicInputField').value.trim();
+    var edition = document.getElementById('winEdition').value;
     var item = servicesData[currentKey];
+
+    if (item.hasEdition && !edition) {
+      alert('الرجاء تحديد نسخة الويندوز (Pro أو Home) أولاً.');
+      return;
+    }
 
     if (!name) {
       alert('الرجاء كتابة اسمك الكريم قبل المتابعة.');
@@ -336,12 +370,14 @@
       document.getElementById('guideBox').style.display = 'block';
     }
 
+    var editionLine = item.hasEdition ? '• النسخة المطلوبة: ' + edition + '%0A' : '';
     var extraLine = item.isShipping
       ? '• المدينة والحي (سمسا إكسبريس): ' + extraInfo + '%0A• ملاحظة: أقر بتحمل رسوم الشحن ذهابًا وإيابًا'
       : '• رمز AnyDesk: ' + (extraInfo || 'سيتم إرساله في المحادثة');
 
     var msg = 'السلام عليكم، تم تحويل مبلغ الخدمة من موقع ' + BRAND_NAME + ':%0A' +
               '• الخدمة: ' + item.title + '%0A' +
+              editionLine +
               '• المبلغ المحوّل: ' + item.price + ' ر.س%0A' +
               '• الاسم: ' + name + '%0A' +
               extraLine + '%0A' +
@@ -355,7 +391,7 @@
     if (!item.hasGuide) return;
 
     var content = '====================================================\n' +
-                  'موقع خدمات الدعم الفني: ' + BRAND_NAME + '\n' +
+                  'منصة خدمات الدعم الفني: ' + BRAND_NAME + '\n' +
                   'بإدارة: Osama Alharbi | واتساب: 0554502326\n' +
                   '====================================================\n\n' +
                   'الخدمة: ' + item.title + '\n' +

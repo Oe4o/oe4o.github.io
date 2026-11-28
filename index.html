@@ -27,7 +27,6 @@
     }
     .logo { font-size: 1.6rem; font-weight: 800; color: var(--primary); letter-spacing: 1px; }
     .logo span { color: var(--text); }
-    .domain-tag { font-size: 0.85rem; color: var(--muted); font-family: monospace; background: #0b0f19; padding: 4px 10px; border-radius: 6px; border: 1px solid var(--border); }
     .badge { background: rgba(0, 210, 255, 0.1); color: var(--primary); padding: 6px 14px; border-radius: 20px; font-size: 0.85rem; border: 1px solid rgba(0, 210, 255, 0.3); }
     .hero { text-align: center; padding: 50px 5% 35px; max-width: 820px; margin: auto; }
     .hero h1 { font-size: 2.1rem; margin-bottom: 15px; background: linear-gradient(to left, #00d2ff, #60a5fa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
@@ -36,7 +35,7 @@
     .feat-item { background: var(--card); padding: 8px 15px; border-radius: 8px; font-size: 0.88rem; border: 1px solid var(--border); }
     .container { max-width: 1120px; margin: auto; padding: 20px 5% 60px; }
     .section-title { font-size: 1.45rem; margin-bottom: 25px; border-right: 4px solid var(--primary); padding-right: 12px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap: 20px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 20px; }
     .card {
       background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px;
       display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.2s, border-color 0.2s;
@@ -59,6 +58,7 @@
       border: none; padding: 10px 18px; border-radius: 8px; cursor: pointer; font-size: 0.92rem;
     }
     .btn:hover { opacity: 0.9; }
+    /* Modal */
     .modal {
       display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 1000;
       justify-content: center; align-items: center; padding: 15px; overflow-y: auto;
@@ -80,6 +80,7 @@
     .input-group input { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid var(--border); background: #0b0f19; color: #fff; }
     .whatsapp-btn { width: 100%; background: var(--success); color: #fff; padding: 12px; border: none; border-radius: 8px; font-weight: 700; font-size: 0.98rem; cursor: pointer; margin-top: 8px; }
     .note { font-size: 0.8rem; color: #fbbf24; margin-top: 10px; text-align: center; }
+    /* Unlocked Guide Section */
     .guide-box {
       display: none; margin-top: 18px; background: #0b0f19; border: 1px solid var(--success);
       border-radius: 12px; padding: 16px;
@@ -99,10 +100,7 @@
 <body>
 
 <header>
-  <div>
-    <div class="logo">Oe4o<span>Tech</span></div>
-    <div class="domain-tag">oe4o.github.io</div>
-  </div>
+  <div class="logo">Oe4o<span>Tech</span></div>
   <div class="badge">⚡ خدمات تقنية عن بُعد وحضوري • دفع مباشر بدون تقسيط</div>
 </header>
 
@@ -171,6 +169,7 @@
   </div>
 </main>
 
+<!-- نافذة الدفع -->
 <div class="modal" id="orderModal">
   <div class="modal-content">
     <span class="close-btn" onclick="closeModal()">&times;</span>
@@ -217,18 +216,18 @@
     <div class="guide-box" id="guideBox">
       <h4 id="guideTitle">🔓 دليل تفعيل الخدمة</h4>
       <ol id="guideSteps"></ol>
-      <button class="download-btn" onclick="downloadGuideFile()">📥 تحميل ملف الدليل النصي بحقوق الموقع (oe4o.github.io)</button>
+      <button class="download-btn" onclick="downloadGuideFile()">📥 تحميل ملف الدليل النصي بحقوق الموقع (Oe4o Tech)</button>
     </div>
   </div>
 </div>
 
 <footer>
-  جميع الحقوق محفوظة © 2026 <strong>oe4o.github.io</strong> | بإدارة: Osama Alharbi
+  جميع الحقوق محفوظة © 2026 <strong>Oe4o Tech</strong> | بإدارة: Osama Alharbi
 </footer>
 
 <script>
   var MY_WHATSAPP = '966554502326';
-  var SITE_DOMAIN = 'oe4o.github.io';
+  var BRAND_NAME = 'Oe4o Tech';
   var currentKey = '';
 
   var servicesData = {
@@ -341,7 +340,7 @@
       ? '• المدينة والحي (سمسا إكسبريس): ' + extraInfo + '%0A• ملاحظة: أقر بتحمل رسوم الشحن ذهابًا وإيابًا'
       : '• رمز AnyDesk: ' + (extraInfo || 'سيتم إرساله في المحادثة');
 
-    var msg = 'السلام عليكم، تم تحويل مبلغ الخدمة من موقع ' + SITE_DOMAIN + ':%0A' +
+    var msg = 'السلام عليكم، تم تحويل مبلغ الخدمة من موقع ' + BRAND_NAME + ':%0A' +
               '• الخدمة: ' + item.title + '%0A' +
               '• المبلغ المحوّل: ' + item.price + ' ر.س%0A' +
               '• الاسم: ' + name + '%0A' +
@@ -356,7 +355,7 @@
     if (!item.hasGuide) return;
 
     var content = '====================================================\n' +
-                  'موقع خدمات الدعم الفني: ' + SITE_DOMAIN + '\n' +
+                  'موقع خدمات الدعم الفني: ' + BRAND_NAME + '\n' +
                   'بإدارة: Osama Alharbi | واتساب: 0554502326\n' +
                   '====================================================\n\n' +
                   'الخدمة: ' + item.title + '\n' +
@@ -367,13 +366,13 @@
     }
 
     content += '\n====================================================\n' +
-               'جميع الحقوق محفوظة © 2026 ' + SITE_DOMAIN + '\n' +
+               'جميع الحقوق محفوظة © 2026 ' + BRAND_NAME + '\n' +
                'يُمنع إعادة نشر أو بيع هذا الدليل دون إذن مسبق.\n';
 
     var blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
     var link = document.createElement('a');
     link.href = URL.createObjectURL(blob);
-    link.download = 'دليل_' + currentKey + '_' + SITE_DOMAIN + '.txt';
+    link.download = 'دليل_' + currentKey + '_Oe4oTech.txt';
     link.click();
   }
 </script>

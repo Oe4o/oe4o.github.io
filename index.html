@@ -33,9 +33,9 @@
     .hero p { color: var(--muted); font-size: 1.05rem; margin-bottom: 22px; }
     .features { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
     .feat-item { background: var(--card); padding: 8px 15px; border-radius: 8px; font-size: 0.88rem; border: 1px solid var(--border); }
-    .container { max-width: 1120px; margin: auto; padding: 20px 5% 60px; }
+    .container { max-width: 1180px; margin: auto; padding: 20px 5% 60px; }
     .section-title { font-size: 1.45rem; margin-bottom: 25px; border-right: 4px solid var(--primary); padding-right: 12px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 20px; }
     .card {
       background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px;
       display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.2s, border-color 0.2s;
@@ -77,11 +77,7 @@
     }
     .input-group { margin-bottom: 12px; }
     .input-group label { display: block; font-size: 0.86rem; margin-bottom: 5px; color: var(--muted); }
-    .input-group input, .input-group select {
-      width: 100%; padding: 10px; border-radius: 8px; border: 1px solid var(--border);
-      background: #0b0f19; color: #fff; font-size: 0.92rem;
-    }
-    .input-group select:focus, .input-group input:focus { outline: none; border-color: var(--primary); }
+    .input-group input, .input-group select { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid var(--border); background: #0b0f19; color: #fff; font-size: 0.92rem; }
     .whatsapp-btn { width: 100%; background: var(--success); color: #fff; padding: 12px; border: none; border-radius: 8px; font-weight: 700; font-size: 0.98rem; cursor: pointer; margin-top: 8px; }
     .note { font-size: 0.8rem; color: #fbbf24; margin-top: 10px; text-align: center; }
     /* Unlocked Guide Section */
@@ -112,7 +108,7 @@
 
 <section class="hero">
   <h1>خدمات الكمبيوتر ومفاتيح ويندوز 11</h1>
-  <p>تفعيل أنظمة ويندوز الأصلية والفورمات عن بُعد عبر AnyDesk، بالإضافة إلى خدمات فحص الفيروسات وتحديث البايوس باستلام الجهاز عبر سمسا إكسبريس.</p>
+  <p>تفعيل أنظمة ويندوز الأصلية عن بُعد، بالإضافة إلى خدمات الفورمات، فحص الفيروسات، وتحديث البايوس باستلام الجهاز عبر سمسا إكسبريس.</p>
   <div class="features">
     <div class="feat-item">🔒 خصوصية وأمان تام</div>
     <div class="feat-item">🚚 شحن واستلام عبر SMSA Express</div>
@@ -126,8 +122,8 @@
 
     <div class="card">
       <div>
-        <h3>مفتاح ويندوز 11 أصلي (Pro / Home)</h3>
-        <p>مفتاح رقمي أصلي لنسخ Windows 11 Pro أو Home يربط باللوحة الأم ويقبل التحديثات الرسمية مدى الحياة.</p>
+        <h3>مفتاح ويندوز 11 أصلي (جميع النسخ)</h3>
+        <p>مفتاح رقمي أصلي لنسخ Windows 11 Pro / Home يربط باللوحة الأم ويقبل التحديثات الرسمية مدى الحياة.</p>
         <div class="locked-guide">🔒 يتضمن ملف دليل تفعيل المفتاح خطوة بخطوة (يُفتح بعد الدفع)</div>
       </div>
       <div class="price-row">
@@ -138,9 +134,9 @@
 
     <div class="card">
       <div>
-        <h3>فورمات وتهيئة الجهاز عن بُعد</h3>
-        <p>تثبيت نظام ويندوز نظيف وسريع، تثبيت التعريفات الأساسية، وضبط الأداء وتخفيف استهلاك الرام والمعالج.</p>
-        <div class="locked-guide">🔒 يتضمن ملف دليل تجهيز الجهاز والنسخ الاحتياطي (يُفتح بعد الدفع)</div>
+        <h3>فورمات وتهيئة الجهاز (استلام حضوري)</h3>
+        <p>تثبيت نظام ويندوز نظيف وسريع، تعريف جميع القطع، وضبط إعدادات الأداء وتخفيف استهلاك الرام والمعالج بأسلوب احترافي خاص دون إرفاق خطوات التنفيذ.</p>
+        <div class="shipping-tag">🚚 الاستلام والتسليم من باب البيت عبر <strong>سمسا إكسبريس (SMSA)</strong> — رسوم الشحن ذهابًا وإيابًا على العميل</div>
       </div>
       <div class="price-row">
         <span class="price">40 ر.س</span>
@@ -208,11 +204,11 @@
     </div>
 
     <div class="input-group" id="editionGroup" style="display:none;">
-      <label for="winEdition">حدد نسخة الويندوز المثبتة على جهازك *</label>
+      <label>اختر نسخة ويندوز 11 المطلوبة *</label>
       <select id="winEdition">
         <option value="">-- اختر النسخة (Pro أو Home) --</option>
-        <option value="Windows 11 Pro">Windows 11 Pro (برو)</option>
-        <option value="Windows 11 Home">Windows 11 Home (هوم)</option>
+        <option value="Windows 11 Pro">Windows 11 Pro</option>
+        <option value="Windows 11 Home">Windows 11 Home</option>
       </select>
     </div>
 
@@ -220,9 +216,10 @@
       <label>اسمك الكريم *</label>
       <input type="text" id="clientName" placeholder="أدخل اسمك الكامل" required />
     </div>
+
     <div class="input-group" id="dynamicInputGroup">
-      <label id="dynamicInputLabel">رقم رمز AnyDesk (إن وجد)</label>
-      <input type="text" id="dynamicInputField" placeholder="مثال: 123 456 789" />
+      <label id="dynamicInputLabel">المدينة والحي للاستلام والتسليم عبر سمسا *</label>
+      <input type="text" id="dynamicInputField" placeholder="مثال: مكة المكرمة - حي الشوقية" />
     </div>
 
     <button class="whatsapp-btn" id="submitBtn" onclick="confirmPayment()">✅ تم التحويل — إرسال الإيصال واتساب</button>
@@ -247,7 +244,7 @@
 
   var servicesData = {
     win11: {
-      title: 'مفتاح ويندوز 11 أصلي (Pro / Home)',
+      title: 'مفتاح ويندوز 11 أصلي (جميع النسخ)',
       price: 30,
       hasGuide: true,
       isShipping: false,
@@ -262,18 +259,11 @@
       ]
     },
     format: {
-      title: 'فورمات وتهيئة الجهاز عن بُعد',
+      title: 'فورمات وتهيئة الجهاز (حضوري عبر سمسا)',
       price: 40,
-      hasGuide: true,
-      isShipping: false,
-      hasEdition: false,
-      guideTitle: 'دليل تجهيز الجهاز قبل بدء الفورمات عن بُعد',
-      steps: [
-        'انقل جميع ملفاتك وصورك المهمة من قرص (C) إلى قرص آخر (D) أو فلاش خارجي.',
-        'تأكد من اتصال الجهاز بشاحن الكهرباء طوال فترة العمل وعدم فصله.',
-        'تأكد من استقرار اتصال الإنترنت لديك.',
-        'افتح برنامج AnyDesk وأرسل رمز الاتصال (9 أرقام) عبر الواتساب لبدء التهيئة فورًا.'
-      ]
+      hasGuide: false,
+      isShipping: true,
+      hasEdition: false
     },
     virus: {
       title: 'فحص شامل وتنظيف الفيروسات (حضوري عبر سمسا)',
@@ -298,29 +288,25 @@
     document.getElementById('modalPrice').innerText = item.price;
     document.getElementById('guideBox').style.display = 'none';
 
-    var editionGroup = document.getElementById('editionGroup');
-    var editionSelect = document.getElementById('winEdition');
-    if (item.hasEdition) {
-      editionGroup.style.display = 'block';
-      editionSelect.value = '';
-    } else {
-      editionGroup.style.display = 'none';
-    }
-
     var shippingNotice = document.getElementById('shippingNotice');
+    var editionGroup = document.getElementById('editionGroup');
+    var dynamicInputGroup = document.getElementById('dynamicInputGroup');
     var dynamicLabel = document.getElementById('dynamicInputLabel');
     var dynamicField = document.getElementById('dynamicInputField');
     var submitBtn = document.getElementById('submitBtn');
 
+    editionGroup.style.display = item.hasEdition ? 'block' : 'none';
+    document.getElementById('winEdition').value = '';
+
     if (item.isShipping) {
       shippingNotice.style.display = 'block';
+      dynamicInputGroup.style.display = 'block';
       dynamicLabel.innerText = 'المدينة والحي للاستلام والتسليم عبر سمسا *';
       dynamicField.placeholder = 'مثال: مكة المكرمة - حي الشوقية';
       submitBtn.innerText = '✅ تم التحويل — إرسال الإيصال وتنسيق شحن سمسا';
     } else {
       shippingNotice.style.display = 'none';
-      dynamicLabel.innerText = 'رقم رمز AnyDesk (إن وجد)';
-      dynamicField.placeholder = 'مثال: 123 456 789';
+      dynamicInputGroup.style.display = 'none';
       submitBtn.innerText = '✅ تم التحويل — إرسال الإيصال وفتح ملف الدليل';
     }
 
@@ -344,7 +330,7 @@
     var item = servicesData[currentKey];
 
     if (item.hasEdition && !edition) {
-      alert('الرجاء تحديد نسخة الويندوز (Pro أو Home) أولاً.');
+      alert('الرجاء اختيار نسخة ويندوز 11 المطلوبة (Pro أو Home) قبل المتابعة.');
       return;
     }
 
@@ -370,14 +356,15 @@
       document.getElementById('guideBox').style.display = 'block';
     }
 
-    var editionLine = item.hasEdition ? '• النسخة المطلوبة: ' + edition + '%0A' : '';
-    var extraLine = item.isShipping
-      ? '• المدينة والحي (سمسا إكسبريس): ' + extraInfo + '%0A• ملاحظة: أقر بتحمل رسوم الشحن ذهابًا وإيابًا'
-      : '• رمز AnyDesk: ' + (extraInfo || 'سيتم إرساله في المحادثة');
+    var extraLine = '';
+    if (item.hasEdition) {
+      extraLine = '• النسخة المطلوبة: ' + edition;
+    } else if (item.isShipping) {
+      extraLine = '• المدينة والحي (سمسا إكسبريس): ' + extraInfo + '%0A• ملاحظة: أقر بتحمل رسوم الشحن ذهابًا وإيابًا';
+    }
 
     var msg = 'السلام عليكم، تم تحويل مبلغ الخدمة من موقع ' + BRAND_NAME + ':%0A' +
               '• الخدمة: ' + item.title + '%0A' +
-              editionLine +
               '• المبلغ المحوّل: ' + item.price + ' ر.س%0A' +
               '• الاسم: ' + name + '%0A' +
               extraLine + '%0A' +
@@ -391,7 +378,7 @@
     if (!item.hasGuide) return;
 
     var content = '====================================================\n' +
-                  'منصة خدمات الدعم الفني: ' + BRAND_NAME + '\n' +
+                  'موقع خدمات الدعم الفني: ' + BRAND_NAME + '\n' +
                   'بإدارة: Osama Alharbi | واتساب: 0554502326\n' +
                   '====================================================\n\n' +
                   'الخدمة: ' + item.title + '\n' +
